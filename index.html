@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FundFlow - Professional Crowdfunding Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">FundFlow</div>
+            <div class="nav-links">
+                <a href="#projects">Discover</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About</a>
+                <button class="btn btn-primary" onclick="showCreateModal()">Start a Project</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Turn Your Vision Into Reality</h1>
+                <p>Join thousands of creators bringing innovative projects to life through community-powered funding. Your next big idea starts here.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showCreateModal()">Launch Your Project</button>
+                    <button class="btn btn-secondary" onclick="scrollToProjects()">Explore Projects</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">$10.0M+</span>
+                        <span class="stat-label">Total Funded</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">2,500</span>
+                        <span class="stat-label">Projects Launched</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">25K+</span>
+                        <span class="stat-label">Active Backers</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Placeholder for hero visual -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects">
+        <div class="section-header">
+            <h2>Discover Amazing Projects</h2>
+            <p>Browse through innovative ideas from creators around the world</p>
+        </div>
+
+        <div class="projects-filter">
+            <button class="filter-btn active" onclick="filterProjects('all')">All Projects</button>
+            <button class="filter-btn" onclick="filterProjects('technology')">Technology</button>
+            <button class="filter-btn" onclick="filterProjects('design')">Design</button>
+            <button class="filter-btn" onclick="filterProjects('art')">Art</button>
+            <button class="filter-btn" onclick="filterProjects('food')">Food</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+            <!-- Projects will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- Create Project Modal -->
+    <div class="modal" id="createModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Launch Your Project</h3>
+                <button class="modal-close" onclick="closeModal('createModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="create-form" onsubmit="createProject(event)">
+                    <div class="form-group">
+                        <label>Project Title *</label>
+                        <input type="text" id="projectTitle" placeholder="Give your project a compelling name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="projectCategory" required>
+                                <option value="">Select category</option>
+                                <option value="technology">Technology</option>
+                                <option value="design">Design</option>
+                                <option value="art">Art</option>
+                                <option value="food">Food & Craft</option>
+                                <option value="film">Film & Video</option>
+                                <option value="music">Music</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Funding Goal ($) *</label>
+                            <input type="number" id="fundingGoal" placeholder="10000" min="1000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Project Description *</label>
+                        <textarea id="projectDescription" placeholder="Tell people about your project. What makes it unique?" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Campaign Duration (days) *</label>
+                            <input type="number" id="campaignDuration" placeholder="30" min="7" max="90" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Creator Name *</label>
+                            <input type="text" id="creatorName" placeholder="Your name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('createModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Launch Project</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalProjectTitle">Project Title</h3>
+                <button class="modal-close" onclick="closeModal('projectModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="project-detail-image" id="modalProjectImage">🎨</div>
+                
+                <div class="project-creator">
+                    <div class="creator-avatar" id="modalCreatorAvatar">AP</div>
+                    <div>
+                        <div class="creator-name" id="modalCreatorName">Creator Name</div>
+                        <div class="stat-label-small">Project Creator</div>
+                    </div>
+                </div>
+
+                <p id="modalProjectDescription" style="margin: 1.5rem 0; line-height: 1.7; color: var(--text);"></p>
+
+                <div class="project-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="modalProgressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="project-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="modalRaised">$0</span>
+                            <span class="stat-label-small">pledged</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="modalGoal">$0</span>
+                            <span class="stat-label-small">goal</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="modalBackers">0</span>
+                            <span class="stat-label-small">backers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="modalDays">0</span>
+                            <span class="stat-label-small">days left</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="funding-section">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;">Support This Project</h4>
+                    <div class="funding-input-group">
+                        <input type="number" id="pledgeAmount" placeholder="Enter amount ($)" min="50">
+                        <button class="btn btn-primary" onclick="processPledge()">Back This Project</button>
+                    </div>
+                </div>
+
+                <div class="payment-form" id="paymentForm" style="display: none;">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;">Payment Details</h4>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method active" onclick="selectPaymentMethod(this)">💳 Debit Card</div>
+                        <div class="payment-method" onclick="selectPaymentMethod(this)">🅿️ PayPal</div>
+                        <div class="payment-method" onclick="selectPaymentMethod(this)">🪙 Crypto</div>
+                        <div class="payment-method" onclick="selectPaymentMethod(this)">💳 AMEX Card</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" id="cardholderName" placeholder="Abhishek Phapale">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="processPayment()">Complete Payment</button>
+                </div>
+
+                <div class="update-list">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;">Project Updates</h4>
+                    <div id="updatesList">
+                        <!-- Updates will be added dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div>
+                <h4>FundFlow</h4>
+                <p>Empowering creators worldwide to bring their innovative ideas to life through community-backed funding.</p>
+            </div>
+            <div>
+                <h4>Platform</h4>
+                <ul class="footer-links">
+                    <li><a href="#projects">Discover</a></li>
+                    <li><a href="#">Start a Project</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Creator Handbook</a></li>
+                    <li><a href="#">Trust & Safety</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FundFlow by Abhishek Phapale. Built with passion for innovation and community.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
